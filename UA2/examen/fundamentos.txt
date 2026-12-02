@@ -1,0 +1,49 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+1. ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+Start() crea un nuevo hilo de ejecución y luego ejecuta el método run() de forma concurrente. Llamar directamente a run() ejecuta el código de forma síncrona en el hilo actual, sin crear ningún hilo nuevo.
+2. ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+Se lanza una excepción de tipo IllegalThreadStateException. Un hilo en Java solo puede ser arrancado una vez en su ciclo de vida.
+3. ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+Van del 1 (Thread.MIN_PRIORITY) al 10 (Thread.MAX_PRIORITY), siendo 10 la máxima. No garantizan el orden de ejecución, ya que este depende totalmente del planificador de hilos del sistema operativo.
+4. ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+Thread.sleep() no libera el monitor y mantiene el bloqueo. Por el contrario, wait() sí libera temporalmente el monitor.
+5. ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+Un método de instancia adquiere el monitor del objeto actual this. Un método static synchronized adquiere el monitor del objeto Class correspondiente a esa clase Clase.class.
+6. Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+No se bloquean. Al ser objetos distintos, cada uno tiene su propio monitor independiente; el bloqueo de uno no afecta al otro.
+7. Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+No se bloquean. El método no sincronizado no necesita adquirir el monitor del objeto para ejecutarse, por lo que puede correr libremente en paralelo.
+8. ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+Utilizando el mecanismo de interrupción mediante el método hilo.interrupt(), y haciendo que el hilo compruebe periódicamente su estado con Thread.currentThread().isInterrupted() o capturando la excepción InterruptedException.
+9. ¿Para qué sirve join() y qué excepción obliga a tratar?
+Sirve para que el hilo actual detenga su ejecución hasta que el hilo sobre el que se invocó join() termine. Obliga a tratar la excepción InterruptedException.
+10. ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+isInterrupted() es un método de instancia que solo consulta el estado de interrupción. Thread.interrupted() es un método estático que consulta el estado del hilo actual y además lo reinicia (lo vuelve a poner a false).
+11. ¿Desde qué parte del código se pueden invocar wait() y notify()?
+Únicamente desde el interior de bloques o métodos sincronizados (synchronized), ya que requieren poseer el monitor del objeto si no, lanzan IllegalMonitorStateException.
+12. ¿Qué es una sección crítica?
+Es una porción de código que accede a recursos compartidos (como variables globales) y que no puede ser ejecutada por más de un hilo simultáneamente para evitar condiciones de carrera
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+Esta en espera porque todavía no se a arrancado.
+b) Hilo que está ejecutando Thread.sleep(300).
+El hilo esta corriendo.
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+Esta esperando el orden de ejecución.
+d) Hilo cuyo método run() ya ha terminado.
+Ya se a ejecutado, a terminado.
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
