@@ -1,0 +1,92 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+
+
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+
+A. Preguntas cortas (2,4 puntos)
+
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+
+La diferencia está en que el método run(), no crea un nuevo hilo sino que es un método como cualquier otro y ejecuta su contenido en el hilo el que se está en ese momento en el hilo main, pero si se llama al metodo start(), start si que crea un nuevo hilo y este nuevo hilo ejecuta el contenido del método run. Esto sirve para que el hilo main este libre mientras que otro hilo nuevo esta haciendo el contenido del método run.
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+
+Lo que ocurrirá es que saltará una excepción y el programa fallará porque no se puede llamar al mismo hilo dos veces con start().
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+
+Los valores con los que se mueve la prioridad en un hilo van del 1 al 10, siendo el 1 mínima prioridad, y siendo 10 la máxima, 5 es la intermedia que es la prioridad que tiene el hilo main. Se puede saber la prioridad de un hilo con el método getPriority(). No garantiza la prioridad el orden de ejecución debido a que es uan sugerencia al planificador no es una instrucción pero si que podría influir en el orden de los hilos.
+
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+
+No lo libera, sino que dentro de un bloque synchronized el monitor lo tiene ese hilo y ningún hilo puede tocarlo, mientras que con wait si libera el monitor del bloque synchronized.
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+
+Un monitor adquiere un método de instancia synchroinized cuando es una sección crítica de código, es decir código que solo debería tocarse un hilo a la vez.
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+
+No no se bloquean, porque ambos objetos tienen un monitor distinto.
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+
+
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+
+Es con el método isInterrupted, porque pone una marca de interrupción en el hilo y si este hilo se duerme o espera, se termina.
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+
+Un método join() sirve para hacer que un hilo espere a que otro termine, a diferencia de sleep() que lo detiene por un tiempo determinado, este método no establece un tiempo que el hilo tenga que esperar y es por eso que con sleep() el estado del hilo es TIME_WAITING y con join() el estado del hilo es WAITING. La excepción que obliga a tratar join() es InterruptedException.
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+La diferencia esta en que Thread.interrupted es un método estático y eso hace que solo se ejecute en el hilo que se esta utilizando en la linea en la que se ponga Thread.interrupted, si esta en el main afectará al hilo main y si está en el run afectará al hilo que este ejecutando ese método run. El método isInterrupted no es estatico por lo que afectará al hilo del objeto en donde se efectue el metodo.
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+
+12.  ¿Qué es una sección crítica?
+
+Una sección crítica es una sección de código en donde solo puede interactuar un hilo a la vez y no varios, para conseguir esto se utiliza la palabra reservada synchronized.  
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+
+Estado: NEW
+
+b) Hilo que está ejecutando Thread.sleep(300).
+
+Estado: TIME_WAITING
+
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+
+Estado: BLOCKED
+
+d) Hilo cuyo método run() ya ha terminado.
+
+Estado: TERMINATED
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+Una condición de carrera es la cndición de que un seccion de codigo dependa del orden en que interactuan los hilos, cuando dos hilos ejecutan el mismo codigo se puede perder incrementos debido a un mal ordenamiento de los hilos, no es un error, porque el programa no avisa, pero el fallo está ahi. Caidas++ puede perder incrementos porque el hilo 1 puede leer un resultado, el hilo 2 puede leer ese resultado antiguo, el hilo 1 suma, y el hilo 2 suma el valor antiguo, por lo que si caidas deberia haber sido 7 son 6, es dcir no suma 2 sino que suma 1, caidad pierde un incremento, ademas de que pasa eesto sobre todo en variable no atomicas es decir de un solo procedimiento. Para resolver esto esta la palabra reservada synchronized que lo que hace es que un hilo tenga una llave (monitor) para acceder a ese bloque de codigo y otro hilo se quede esperando fuera hasta tener la llave que le abra el codigo, asi cuando un hilo termino su trabajo va otro. Con este sistema caidas++ tendria que sumar 2 en vez de 6.
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+
+Un hilo se detiene correctamente usando isInterrupted, debido a que marca la interrupcion y ese hilo si se duerme o espera se termina. Si se captura InterruptedException y no se vuelve a marcar la interrupcion el codigo no se interrumpiría.
