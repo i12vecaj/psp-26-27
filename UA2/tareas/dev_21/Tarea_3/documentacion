@@ -1,0 +1,8 @@
+PRÁCTICA: Programación y sincronización de hilos en Java
+
+1. Funcionamiento del programa:
+El programa procesa una lista de ficheros de texto pasada por argumentos. En la parte secuencial, un único hilo lee los archivos uno tras otro y cuenta sus caracteres. En la parte concurrente, se crea un hilo independiente por cada fichero mediante la interfaz Runnable, permitiendo procesarlos de forma simultánea. Se utiliza el método join() para asegurar que el programa principal espere a que todos los hilos finalicen antes de calcular el tiempo total.
+
+2. Diferencias observadas:
+- En la ejecución secuencial, la salida por consola es ordenada y predecible, archivo por archivo. En la ejecución concurrente, los mensajes de los hilos se muestran mezclados debido a la planificación del procesador.
+- Respecto a los tiempos, la ejecución concurrente suele ser más rápida al gestionar ficheros pesados o numerosos mediante varios núcleos, mientras que para ficheros muy pequeños el tiempo puede ser similar o ligeramente superior debido a la sobrecarga de crear y gestionar los hilos.
