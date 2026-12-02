@@ -1,0 +1,99 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+
+
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+
+A. Preguntas cortas (2,4 puntos)
+
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+- Start crea un hilo nuevo minetras que run usa el hilo que esta ejecutandose en esa clase.
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+- Se vuelve a ejecutar.
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+ -10 siendo 1 la menor y 10 la mayor. Y no la garantiza para nada es solo una sugerencia(el S.O. tiene la ultima palabra)
+
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+- No, hay que usar notifyAll en wait por ejemplo, sleep solo duerme al hilo. Pero no libera espacio, wait creo recordar que tampoco solo 
+interrupted(lo he escrito mal, creo) libera. ademas hay que avisar con notifyAll
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+- El del objeto que se usa para syncronizar?(No lo se pero creo que tiene sentido? para que otros hilos syncronized no lo usen.
+    El syncronicez a solas solo funciona dentro de un metodo creo que era y el static era para que se sincronizara en la clase completa.
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+- Creo que no ya que para que se bloqueen entre si deberia ser synchronized static.
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+- Tampoco ya que para que se sincronicen y se bloqueen deben estar ambos sincronizados y usando el mismo cerrojo. Ya que aunque uno tenga la "cerradura" 
+  de la puerta el otro no la usa, entra de una patada jaja(no pide permiso para entrar(el cerrojo o llave)
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+- interrupted y notifyAll.
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+- Espera a que otro hilo termine para ejecutarse el. Era un ExceptionThread(pero no recuerdo que mas)
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+- isInterrupted() Es un metodo del hilo que se ha lanzado y devuelve un booleano
+- Thread.interrupted es un metodo de la clase Thread y supongo que pausará el hilo que se este usando en esa clase.
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+- Desde la parte donde se arrancan los hilos y se hacen los comportamientos de estos(donde sincronizarlor etc)
+
+12.  ¿Qué es una sección crítica?
+- Una seccion donde pueden ocurrir errores de concurrencia. AL trabajar con hilos hay zonas donde si por ejemplo varios 
+    hilos necesitan modificar o entrar una misma variable pueden falar muy facilmente si no se hace bien.
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+READY
+
+b) Hilo que está ejecutando Thread.sleep(300).
+WAITING
+
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+BLOCKED
+
+d) Hilo cuyo método run() ya ha terminado.
+TERMINATED
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. 
+Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+Es por uno de los problemas fundamentales de la programacion concurrente al actuar varios hilos sobre una misma variable pueden ocurrir desincronizaciones
+ya que dos hilos intentan modificar una variable simultaneamente haciendo que uno de ellos no lo haga realmente
+hilo 1 entra en la variable caidas y lee 5
+hilo 2 entra en la variable caidas y lee 6
+ hilo 1 escribe 6
+ hilo2 escribe 6
+Esto ocurre porque ninguno de los dos sabia que ya habia otro hilo actuando sobre esa variable leyendo los dos a la vez que la variable valia 5 y sumandole 1.
+Ojo que esto puede no ocurrir siempre y perderse solo ciertos aumentos cuando coinciden ambos a la vez.
+Esto se soluciona poniendole una seguridad al metodo que aumenta la variable haciendola solo accesible 1 por 1 gracias al syncronized.
+Que le da la "llave" solo a 1 a la vez. haciendo que los otros tengan que esperar a que esta quede liberada de nuevo.
+
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). 
+¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+
+Stop() y otro mas creo que era kill(). Son metodos que estan deprecados ya que al usarlos y acabar con el hilo. no liberaba las variables que estaban usandose. 
+Haciendo que el ordenador las dejase bloquedas ya que no habian sido liberadas. Para ello ahora se usa interrupted. Ya que las libera haciendo que no ocurran 
+este tipo de bloqueos que antes si podian ocurrir.
+Supongo que el hilo quedará como un hilo muerto pero no cerrado, bloqueado.
