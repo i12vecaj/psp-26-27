@@ -1,0 +1,66 @@
+Examen procesos PARTE I · TEORÍA 
+
+Fecha de la actividad - 02/12/2026
+Nombre del alumno: Jose Ramírez Carmona
+Nombre de la asignatura: Procesos
+Curso: 2 DAM
+Año: 26/27
+
+
+
+. Preguntas cortas (2,4 puntos)
+*************************************************
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+Start inicia un nuevo hilo y run ejecuta directamente el código. 
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+El programa vuelve a ejecutar el hilo desde el principio. 
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+La prioridad va de 1 a 10  siendo 10 la máxima, eso no  garantiza el orden de ejecución. 
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+4. ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+Sleep libera el monitor mientras duerme y wait también lo libera.
+5. ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+El de instancia adquiere el monitor del objeto y el static el de la clase.
+6. Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+Sí, porque los dos métodos pertenecen a la misma clase y están sincronizados.
+7. Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+No, porque el segundo método no tiene sincronización y puede ejecutarse directamente.
+8. ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+Utilizando stop() para detenerlo cuando sea necesario.
+9. ¿Para qué sirve join() y qué excepción obliga a tratar?
+Sirve para esperar a que termine otro hilo. Puede lanzar InterruptedException.
+10. ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+Los dos sirven para comprobar si un hilo está interrumpido.
+
+11. ¿Desde qué parte del código se pueden invocar wait() y notify()?
+Se pueden utilizar desde cualquier parte del código.
+12. ¿Qué es una sección crítica?
+Es una parte del programa donde se ejecutan varias instrucciones importantes.
+
+B. Estados de un hilo
+*************************************************
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+NEW
+b) Hilo que está ejecutando Thread.sleep(300).
+TIMED_WAITING
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+BLOCKED
+d) Hilo cuyo método run() ya ha terminado.
+
+
+
+C. Preguntas de razonamiento
+*************************************************
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+Una condición de carrera ocurre cuando dos hilos utilizan la misma variable al mismo tiempo. Puede pasar que los dos lean lo mismo y al sumarle uno se pierda un incremento. 
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+
+Un hilo se puede detener utilizando stop(), aunque no es lo mejor porque puede provocar errores, si capturamos InterruptedException y no volvemos a marcar la interrupción, el hilo puede seguir ejecutándose sin detectar que debe parar.
+
+
+
+
