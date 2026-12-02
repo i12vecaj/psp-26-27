@@ -10,7 +10,7 @@ Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
 1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
 - al llamar a start() llama a los hilos que se ejecutan que después llama a run(), de otra manera si llamamos unicamente a run() no se
 2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
-- si volvemos a llamar a start() pararía el anterior, lo que desencadenaria simplemente en otra vez hacer todo el proceso
+- si volvemos a llamar a start() pararía el anterior, lo que desencadenaria simplemente en otra vez hacer el proceso completo
 3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
 - los valores se mueven entre 1 al 10 de prioridad, siendo la prioridad maxima el 10, por defecto si no se eespecifica se le asigna el 5,
       aunque no prioriza un orden, ya que varios hilos pueden depender de uno o varios otros
