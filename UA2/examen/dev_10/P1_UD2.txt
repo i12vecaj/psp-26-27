@@ -1,0 +1,91 @@
+*************************************************
+P1. Las trampas del nivel (2 puntos)
+*************************************************
+
+En una prueba de estrés del ranking, cada trampa del nivel (pinchos, agua, bola de pinchos, macetas y
+puente que se derrumba) es un hilo que suma 1000 caídas a un contador compartido. Se espera que el total sea 5000.
+
+class Contador {
+    private int caidas = 0;
+
+    public void registrarCaida() {
+        caidas++;
+    }
+
+    public int getCaidas() {
+        return caidas;
+    }
+}
+
+class Trampa extends Thread {
+    private final Contador contador;
+
+    Trampa(Contador contador) {
+        this.contador = contador;
+    }
+
+    @Override
+    public void run() {
+        for (int i = 0; i < 1000; i++) {
+            contador.registrarCaida();
+        }
+    }
+}
+
+public class P1_Trampas {
+    public static void main(String[] args) {
+        Contador contador = new Contador();
+        for (int i = 0; i < 5; i++) {
+            new Trampa(contador).start();
+        }
+        System.out.println("Caídas totales: " + contador.getCaidas());
+    }
+}
+
+a) (0,5 puntos) Hay un fallo en main por el que a menudo se imprime un valor muy inferior a 5000, incluso aunque no
+hubiera ninguna condición de carrera. Indica cuál es y corrígelo.
+
+b) (0,5 puntos) Una vez corregido ese fallo, ¿se garantiza que siempre se imprima 5000? Justifica tu respuesta.
+
+c) (0,5 puntos) Corrige la clase Contador para que el resultado sea siempre correcto.
+
+d) (0,5 puntos) Reescribe Trampa implementando Runnable y adapta el main (lanzamiento, espera y gestión de InterruptedException).
+
+*************************************************
+P2. La consola de código y el hilo del juego (2 puntos)
+*************************************************
+
+Imagina que el juego usa un hilo para el bucle principal y otro para la consola de código.
+ Al pulsar ENTER, la consola cambia las tres variables físicas. El hilo del juego las lee en cada fotograma
+  (60 veces por segundo) para mover a Coco.
+
+class PhysicsConfig {
+    private float gravedad = 9.8f;
+    private float velocidad = 5.0f;
+    private float fuerzaSalto = 12.0f;
+
+    // La consola de código llama a este método al pulsar ENTER
+    public void aplicar(float g, float v, float s) {
+        gravedad = g;
+        velocidad = v;
+        fuerzaSalto = s;
+    }
+
+    // El hilo del juego lo llama en cada fotograma
+    public String leer() {
+        return gravedad + " / " + velocidad + " / " + fuerzaSalto;
+    }
+}
+
+a) (0,5 puntos) Si el hilo del juego llama a leer() justo mientras la consola ejecuta aplicar(),
+¿qué problema puede ocurrir con los valores leídos?
+
+
+b) (0,7 puntos) Corrige la clase usando synchronized. Explica por qué también hay que sincronizar leer() y no solo aplicar().
+
+
+c) (0,4 puntos) Reescribe el cuerpo de aplicar() usando un bloque synchronized equivalente al método sincronizado.
+
+
+d) (0,4 puntos) Un compañero crea un new PhysicsConfig() dentro de la 
+consola y otro new PhysicsConfig() dentro del hilo del juego. ¿Protege synchronized en ese caso? Justifícalo con el concepto de monitor.
