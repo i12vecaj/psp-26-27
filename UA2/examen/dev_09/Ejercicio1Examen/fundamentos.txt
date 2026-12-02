@@ -1,0 +1,70 @@
+*************************************************
+Ambientación:
+*************************************************
+
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+
+
+A. Preguntas cortas (2,4 puntos)
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+1. que diferencia hay entre llamar a start y llamar a run sobre un hilo?
+start inicia un hilo nuevo y run ejecuta el codigo en el mismo hilo
+
+2. que ocurre si se llama a start por segunda vez sobre un hilo que ya ha terminado?
+da un error porque un hilo no se puede iniciar dos veces
+
+3. entre que valores se mueve la prioridad de un hilo en java y cual es la maxima? garantiza la prioridad el orden de ejecucion?
+las prioridades van del 1 al 10 pero no garantiza el orden de ejecucion
+
+4. libera el monitor Thread.sleep cuando se ejecuta dentro de un bloque synchronized? y wait?
+sleep no libera el monitor pero wait si lo libera mientras espera
+
+5. que monitor adquiere un metodo de instancia synchronized? y un metodo static synchronized?
+el metodo synchronized usa el monitor del objeto y el static synchronized usa el de la clase
+
+6. dos hilos llaman a metodos synchronized de dos objetos distintos de la misma clase se bloquean entre si? explica por que
+no porque cada objeto tiene su propio monitor y pueden ejecutarse a la vez
+
+7. dos hilos usan el mismo objeto y uno llama a un metodo synchronized y el otro a uno sin synchronized se bloquean? explica por que
+no porque el metodo sin synchronized no necesita usar el monitor
+
+8. cual es la forma correcta de pedir que un hilo se detenga?
+usando interrupt para pedirle al hilo que se detenga de forma controlada
+
+9. para que sirve join y que excepcion obliga a tratar?
+join sirve para esperar a que termine otro hilo y hay que tratar InterruptedException
+
+10. que diferencia hay entre isInterrupted y Thread.interrupted?
+isInterrupted comprueba si un hilo esta interrumpido sin borrar la señal y Thread.interrupted la comprueba y la borra del hilo actual
+
+11. desde que parte del codigo se pueden invocar wait y notify?
+desde un metodo o bloque synchronized que tenga el monitor del objeto correspondiente
+
+12. que es una seccion critica?
+es una parte del codigo donde se usan datos compartidos y hay que evitar que varios hilos los modifiquen a la vez
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+new
+b) Hilo que está ejecutando Thread.sleep(300).
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+block
+d) Hilo cuyo método run() ya ha terminado.
+dead
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+una condicion de carrera pasa cuando dos hilos cambian el mismo dato a la vez y usamos synchronized para evitarlo
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+para detener un hilo usamos interrupt y hacemos que termine de forma controlada porque stop lo para de golpe y puede dejar cosas a medias y si no volvemos a marcar la interrupcion se pierde el aviso y el hilo puede seguir funcionando
+
