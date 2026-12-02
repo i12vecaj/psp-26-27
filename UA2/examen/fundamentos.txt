@@ -1,0 +1,78 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+A. Preguntas cortas (2,4 puntos)
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+
+La principal diferencia reside en que run() ejecuta directamente el código del hilo mientras que start() creará un nuevo hilo.
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+
+Lanza IllegalThreadStateException
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+
+El valor mínimo es igual a 1, y el valor máximo es igual a 10, entre estos valores se mueve. Y no, no tiene porqué garantizar el orden de ejecución.
+
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+
+No libera el monitor, únicamente lo deja en reposo (esperando) cuando se ejecuta dentro de un bloque synchronized. Mientras que wait() sí libera el monitor.
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+
+Un método de instancia adquiere el monitor del objeto (this). Un método static synchronized adquiere el monitor del objeto Class de la clase.
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+
+No se bloquean entre sí, ya que al ser objetos diferentes estos no tienen que pelearse por los recursos entre sí.
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+
+Tampoco se bloquearían pues no tienen por qué no tienen el mismo monitor.
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+
+La forma correcta es con interrupt().
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+
+Hace que el hilo actual espere a que termine el hilo sobre el que se llama. Obliga a tratar InterruptedException.
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+
+La diferencia es que isInterrupt() funciona como una condición sobre un hilo ya interrumpido.
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+
+Solo desde dentro de un bloque o método synchronized sobre el mismo objeto.
+
+12.  ¿Qué es una sección crítica?
+Es un fragmento de código que accede a un recurso compartido y que solo puede ejecutar un hilo a la vez para evitar inconsistencias.
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+NEW
+b) Hilo que está ejecutando Thread.sleep(300).
+TIMED_WAITING
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+BLOCKED
+d) Hilo cuyo método run() ya ha terminado.
+TERMINATED
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+Una condición de carrera ocurre cuando el resultado depende del orden en que los hilos acceden a un recurso compartido. caidas++ no es atómico, porque equivale a leer el valor, sumarle 1 y escribirlo. Si dos hilos leen el mismo valor y antes de que ninguno escriba, si un hilo suma uno, en el otro hilo no se habrá modificado caidas++. Es decir, que sí caidas++ era 5 y un hilo escribió y pasó a ser 6, para el otro hilo seguirá siendo 5.
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+
+El hilo comprueba periódicamente isInterrupted() (o captura InterruptedException) y termina su run() de forma ordenada. El problema de stop es que mata el hilo y libera los monitores. Si se captura InterruptedException y no se vuelve a marcar, la excepción borra la bandera de interrupción. El código que está por encima no sabe que se pidió parar, el bucle sigue ejecutándose y el hilo no se detiene.
