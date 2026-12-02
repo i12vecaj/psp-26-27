@@ -1,0 +1,62 @@
+*************************************************
+P3. Las olas del Guadalquivir y el sonido (2 puntos)
+*************************************************
+
+El río del fondo del juego tiene olas animadas, y el juego emite efectos de sonido chiptune.
+
+a) (0,5 puntos) Escribe la línea de código que asigna prioridad máxima a un hilo llamado sonido. ¿Garantiza eso que el sonido se ejecute antes que cualquier otro hilo? Razona la respuesta.
+sonido.setPriority (Thread.MAX_PRIORITY);
+No, no garantiza que se ejecute antes que el resto de hilos ya que la prioridad asigna importancia pero no cumple las labpres de sincronizar procesos concurrentes, para eso debemos utilizar los
+métodos correspondientes como wait() y notifyAll().
+
+b) (1 punto) Escribe una clase Olas que implemente Runnable y que, mientras no se le interrumpa, imprima "ola" cada 300 milisegundos. Debe terminar correctamente al recibir la interrupción. Después escribe un main que:
+
+1.  Cree y lance un hilo con la tarea Olas.
+2.  Espere 1 segundo.
+3.  Pida al hilo que se detenga.
+4.  Espere a que termine y muestre "Fin del programa".
+
+Se encuentra en P3_Olas
+
+
+Momento
+Estado
+Justo después de ejecutar new Thread(new Olas()), antes de start().
+
+WAITING
+
+Mientras está ejecutando Thread.sleep(300).
+
+WAITING
+
+Después de que run() haya terminado.
+
+TERMINATED
+
+
+
+CLASE:
+
+public class P3_Olas {
+    static class Olas implements Runnable{
+
+        @Override
+        public void run() {
+            try {
+                System.out.println("OLA");
+                Thread.sleep(300);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+    public static void main(String[] args) throws InterruptedException {
+        Olas oleaje = new Olas();
+     Thread ola1 = new Thread(oleaje,"ola1");
+     ola1.start();
+     ola1.sleep(1000);
+     ola1.interrupt();
+
+             System.out.println("Fin del programa");
+    }
+}
