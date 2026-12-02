@@ -1,0 +1,97 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+
+
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+
+A. Preguntas cortas (2,4 puntos)
+
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+	El método start pretende iniciar o crear un hilo, mientras cuando llamamos a run solo indicamos que empiece a funcionar, si no existiese el hilo previamente, no funcionaría ni iniciaría lo programado.
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+	Volvería a ejecutarse ya que está terminado, si no, daría error.
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+	La prioridad se mueve entre valores de 1 a 10, y no, no garantiza la prioridad en el orden de ejecución.
+
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+	No, Thread.sleep() es un método que se usa también dentro de hilos, puede ser utilizado simplemente para gestionar tiempos, y podría afectar a los métodos sincronizados.
+	Sin embargo, wait al depender de esperar como bien indica de otros procesos si que ocurriría.
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+
+	Un objeto candado que declaramos para esa labor,
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+
+	No, no se bloquearían porque son dos objetos distintos, los candados son diferentes, por lo que no tendrían interacción entre sí y seguirían "libres".	
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+
+	Se bloquea el del método sin sincronizar, solo uno de ellos tendrá el objeto candado hasta que se notifique al resto de hilos que lo "libera", aunque haya una diferencia en cuestión de ms
+	uno de ellos entrará primero, y ese, pasará a bloquearlo hasta que "suelte" su "llave", la llave están en el MISMO objeto por lo que si que influirían entre ellos.
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+	.Interrupt
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+
+	El join sirve para que un hilo se ejecute a continuación de otro, es decir, espera a que acabe el anterior para empezar a ejecutarse.
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+	isInterrupted es un método que comprueba si el hilo en cuestión está interrumpido, y devuelve un booleano en función de si está ejecutandose o no.
+	Thread.interrupted,
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+
+	Desde la rama principal Main, tiene que poder ser accesible para todos los hilos, si no, no tendrían utilidad.
+
+12.  ¿Qué es una sección crítica?
+	Una sección crítica es una parte del código de la cual dependen varias partes que necesitan estar coordinadas, o que un cambio realizado por un lado puede afectar a muchos puntos distintos
+	por lo que hay que controlar que los cambios ejecutados en estas secciones sea hahan de manera coordinada.
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+
+	WAITING
+
+b) Hilo que está ejecutando Thread.sleep(300).
+
+	WAITING
+
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+
+	BLOCKED
+
+d) Hilo cuyo método run() ya ha terminado.
+
+	TERMINATED
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+	Condición de carrera: Se da cuando dos hilos se están ejecutando a la misma vez con una funcionalidad parecida aunque tengan distintos niveles de prioridad que aunque afectan a la hora de como se ejecutan estos hilos simultaneamente,
+	no aseguran si coordinación y que no tengan errores de concurrencia como el que se habla en el ejercicio.
+	caidas++ puede perder incrementos porque puede ser que dentro de todas las ejecuciones que se están dando dentro del código, haya un momento en el que ambos hilos
+	entren a la vez al valor de "caidas", cuando proceden a incrementarlo, los dos afectan al mismo valor A LA VEZ, por lo que, el valor asignado es incrementado en vez de dos veces,
+	una. Java para ello implementa el synchronized, bloquea los hilos si tienen que entrar en una misma instancia para que no ocurran este tipo de situaciones, solo cuando uno ha dejado de
+	actuar sobre el valor crítico, pasa a ser accesible para el otro.
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+	Los hilos se interrumpen con Interrupt, debido a que stop() los "mata" por así decirlos, da el hilo por acabado, por lo que si quisiesemos retomar el trabajo de ese hilo tendría que volver de 0,o si quisiéramos afectar a 
+	las variables que ese hilo usase, no tendríamos la certeza de que estas fueran accesibles.
+	Si no se vuelve a marcar puede ocurrir que se quede como un hilo que no ha finalizado pero que tampoco se esté ejecutando, si no que quedaría en un limbo en el que se detecta como si estuviese ejecutándose sin verdaderamente estar haciéndolo.
