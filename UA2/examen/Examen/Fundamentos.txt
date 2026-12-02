@@ -1,0 +1,76 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+
+
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+
+A. Preguntas cortas (2,4 puntos)
+
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+- en el inicio y secuencia de saltos de hilos , con Start todos a la vez y run para secuencial
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+-se vuelve a iniciar
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+- la máxima en función del numero de hilos, la prioridad no establece necesariamente el orden de ejecucion
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+- synchronized solo bloquea que usen otros hilos en el mismo metodo , mientras que con Wait respetara el tiempo establecido
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+-
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+-si, debido a la misma gerarquia y orden de priorización en el momento de uso
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+no , porque ninguno usa ese mismo método , uno va al Synchronized y el otro a una libre , la cual pueden pasar o usar multiples hilos a la vez
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+-deteniendo el proceso y no dejándolo zombi o funcionando, con close().
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+-para que los hilos vayan uniéndose al proceso ordenado, tratan la excepción de InterruptedException
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+-se especifica interrupción de hilo, el otro interrumpe el metodo
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+- en la invocación de hilos en el procesBuilder
+
+12.  ¿Qué es una sección crítica?
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+-hilo wait
+
+b) Hilo que está ejecutando Thread.sleep(300).
+-dormido durante 3 segundos
+
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+-se encuentra en stop 
+
+d) Hilo cuyo método run() ya ha terminado.
+-en estado finalizado
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+- el mecanismo for evita que se pierdan incrementos
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+- el hilo finaliza su funcion sin usar el metodo
