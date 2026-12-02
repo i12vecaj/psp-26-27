@@ -1,0 +1,44 @@
+*************************************************
+Ambientación: 
+*************************************************
+El examen está basado en el videojuego Córdoba: Código Salvaje, el proyecto de plataformas 2D en Java de vuestros compañeros. Coco, un cocodrilo cordobés, recorre la ribera del Guadalquivir y la Mezquita-Catedral. El jugador abre una consola de código y reprograma tres variables físicas (gravedad, velocidad y fuerzaSalto). El ranking guarda por partida el tiempo, las CAÍDAS (veces que Coco cae o se pincha) y las COMPILACIONES (veces que se aplican cambios en la consola). En el examen imaginamos que partes del juego se ejecutan en hilos distintos.
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+A. Preguntas cortas (2,4 puntos)
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+1.  start crea un hilo nuevo y ejecuta run en él. run solo, es una llamada normal en el mismo hilo.
+
+2.  Da error, un hilo solo se arranca una vez.
+
+3.  
+4.sleep() no suelta el cerrojo; wait() sí lo suelta
+5.El de instancia bloquea el objeto (this); el static bloquea la clase
+6.No se bloquean, porque cada objeto tiene su propio cerrojo
+7.No se bloquean, porque el que no es synchronized no pide el cerrojo
+8.Con interrupt()
+9.Sirve para esperar a que otro hilo termine. 
+10.
+11.solo dentro del código synchronized
+12.
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+a)
+b)
+c)
+d)
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+
+
