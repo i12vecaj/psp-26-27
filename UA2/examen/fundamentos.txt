@@ -1,0 +1,68 @@
+*************************************************
+PARTE I · TEORÍA (4 puntos)
+*************************************************
+A. Preguntas cortas (2,4 puntos)
+Responde de forma breve, en una o dos líneas. Cada pregunta vale 0,2 puntos.
+1.  ¿Qué diferencia hay entre llamar a start() y llamar a run() sobre un hilo?
+Cuando para ejecutar un hilo llamas a run, "Pierdes" el control sobre el mismo, no tienes la posibilidad de pararlo ni saber en que estado esta, se ejecuta de seguido y ya. Cuando utilizas 
+start, este hilo puede sincronizarse con los demás, tenemos la posibilidad de hacerlo esperar, y podemos controlar con mayor exactitud lo que hacemos con el. 
+
+2.  ¿Qué ocurre si se llama a start() por segunda vez sobre un hilo que ya ha terminado?
+Se vuelve a ejecutar desde el principio, como si volviese a empezar.
+
+3.  ¿Entre qué valores se mueve la prioridad de un hilo en Java y cuál es la máxima? ¿Garantiza la prioridad el orden de ejecución?
+Los valores de prioridad de un hilo de java oscilan entre 1 y 10, siendo su máxima 10. (Creo... En el pdf era diferente al de la presentación y he tenido un vacío)
+
+4.  ¿Libera el monitor Thread.sleep() cuando se ejecuta dentro de un bloque synchronized? ¿Y wait()?
+Thread.sleep no libera el monitor, solo hace que los hilos que se encuentran dentro del bloque "duerman" durante mas tiempo, wait() solo consigue que los hilos que son indicados esperen a que la "llave" (synchronized) acabe y suelte el monitor con notify | notify all
+
+5.  ¿Qué monitor adquiere un método de instancia synchronized? ¿Y un método static synchronized?
+Normalmente hay dos opciones, puede tenerlo una llave como un objeto, que en este caso se le puede pasar a cada uno de los hilos, para que decidan si pueden o no usar el mismo. Y si es en un método (Que es lo mas correcto) lo adquiere el propio método, dos hilos no pueden añadir saldo a la vez para prevenir el control de errores gracias a este añadido. 
+
+6.  Dos hilos llaman a métodos synchronized de dos objetos distintos de la misma clase. ¿Se bloquean entre sí? Explica por qué.
+Si se bloquean, para hacer un símil bastante prudente, tenemos que entender que un objeto con este estado funciona como una llave en una clase, dentro de una clase tenemos una llave, no puede haber mas de una para no causar un descontrol, pero cada clase tiene su propia llave, por lo tanto si existen varios objetos con este estado pero uno por clase para que el orden de los hilos sea seguro. 
+
+7.  Dos hilos usan el mismo objeto: uno llama a un método synchronized y el otro a un método sin synchronized. ¿Se bloquean? Explica por qué.
+Aunque ambos usen el mismo objeto no se van a bloquear porque lo que tiene la "llave" de paso es el propio método, en cualquier caso habría un orden de prioridad si ambos quisieran acceder al mismo método. No ocurriría nada. 
+
+8.  ¿Cuál es la forma correcta de pedir que un hilo se detenga?
+La forma correcta de detener un hilo es usando Thread.interrupted, acaba con la ejecución del hilo y no deja un proceso en estado "zombie", aunque ciertamente la forma mas segura es dejándolo terminar. 
+
+9.  ¿Para qué sirve join() y qué excepción obliga a tratar?
+El método de la clase Trhead join se usa para hacer esperar a los demás hilos a un hilo que ha vamos a decir "Entrado" a la cola de hilos y debe de finalizar. Por ejemplo, tenemos h1 y h2, si hago join h1 después de haber starteado ambos, h2 va a tener que esperar a que h1 termine, la excepción es fácil, evitar duplicidad a la hora de acceder a datos, y mantener el orden. 
+
+10.  ¿Qué diferencia hay entre isInterrupted() y Thread.interrupted()?
+IsInterrupted te da información sobre el hilo que estamos consultando, dándonos los parámetros. Thread.interrupted lo interrumpe directamente. 
+
+11.  ¿Desde qué parte del código se pueden invocar wait() y notify()?
+Normalmente desde el main, sobre un hilo, tanto para hacerlo esperar por una "llave" de paso como para indicarle que esta ha sido liberada y que se puede usar. 
+
+12.  ¿Qué es una sección crítica?
+Una sección critica de código es una sección que siendo usada por un hilo, hay que revisar, ya que modifica o toca términos sensibles dentro de este. 
+
+*************************************************
+B. Estados de un hilo (0,4 puntos)
+*************************************************
+Indica el estado (Thread.State) en que se encuentra un hilo en cada caso. Cada apartado vale 0,1 puntos.
+a) Hilo creado con new Thread(...) al que aún no se ha llamado a start().
+Precargado (no lo recuerdo)
+
+b) Hilo que está ejecutando Thread.sleep(300).
+Running
+
+c) Hilo que espera para entrar en un bloque synchronized ocupado por otro hilo.
+Waiting
+
+d) Hilo cuyo método run() ya ha terminado.
+Terminated
+
+*************************************************
+C. Preguntas de razonamiento (1,2 puntos)
+*************************************************
+C1. (0,6 puntos) Dos hilos suman a la vez con caidas++ en el contador de CAÍDAS del ranking. Explica qué es una condición de carrera, por qué caidas++ puede perder incrementos y qué mecanismo de Java lo evita.
+
+Una condición de carrera es una condición que hace que todos los hilos se inicien a la vez, y no esperen a no se que se indique, por lo tanto, cuando en el ejemplo útil se suman con caidas++ a un contador de caídas las condiciones, tenemos que tener en cuenta que puede haber perdidas, eso se debe a que todos usan en común un atributo, el mecanismo que evita esto es el método syncronized, que a través de su llave como explique antes puede pasar esta entre los diferentes hilos para hacerlos trabajar con un objeto común evitando errores de perdida de datos. 
+
+C2. (0,6 puntos) Explica cómo se detiene correctamente un hilo y por qué no se usa stop(). ¿Qué problema aparece si se captura InterruptedException y no se vuelve a marcar la interrupción?
+
+Stop puede detener el hilo pero tal vez deje un proceso zombie de fondo y no permita que el hilo se cierre correctamente, solo lo para, pero no lo interrumpe por completo, si es cierto que para poder interrumpirlo usaremos Thread.interrumped. Si no se vuelve a marcar la interrupción después de una excepción de interrupción, el proceso si que quedara en un estado de espera o zombie entre nuestros procesos hasta que lo cerremos. 
