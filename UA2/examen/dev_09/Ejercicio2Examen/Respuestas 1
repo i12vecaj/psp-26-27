@@ -1,0 +1,34 @@
+*************************************************
+P1. Las trampas del nivel (2 puntos)
+*************************************************
+
+a) (0,5 puntos) Hay un fallo en main por el que a menudo se imprime un valor muy inferior a 5000, incluso aunque no hubiera ninguna condición de carrera. Indica cuál es y corrígelo.
+el fallo es que el main no espera a que terminen los hilos y por eso usamos join
+
+b) (0,5 puntos) Una vez corregido ese fallo, ¿se garantiza que siempre se imprima 5000? Justifica tu respuesta.
+no porque varios hilos pueden sumar a la vez y se pueden perder caidas
+
+c) (0,5 puntos) Corrige la clase Contador para que el resultado sea siempre correcto.
+ponemos synchronized en registrarCaida para que los hilos no sumen a la vez
+
+d) (0,5 puntos) Reescribe Trampa implementando Runnable y adapta el main (lanzamiento, espera y gestión de InterruptedException).
+cambiamos Thread por Runnable y usamos start para iniciar los hilos y join para esperar a que terminen controlando el posible error
+
+*************************************************
+P2. La consola de código y el hilo del juego (2 puntos)
+*************************************************
+
+a) (0,5 puntos) Si el hilo del juego llama a leer() justo mientras la consola ejecuta aplicar(), ¿qué problema puede ocurrir con los valores leídos?
+puede pasar que el juego lea valores antiguos y nuevos a la vez porque la consola los esta cambiando
+
+b) (0,7 puntos) Corrige la clase usando synchronized. Explica por qué también hay que sincronizar leer() y no solo aplicar().
+usamos synchronized en aplicar y leer para que no se puedan leer los valores mientras se estan cambiando
+
+c) (0,4 puntos) Reescribe el cuerpo de aplicar() usando un bloque synchronized equivalente al método sincronizado.
+
+
+d) (0,4 puntos) Un compañero crea un new PhysicsConfig() dentro de la
+consola y otro new PhysicsConfig() dentro del hilo del juego. ¿Protege synchronized en ese caso? Justifícalo con el concepto de monitor.
+no porque cada objeto tiene su propio monitor y para que funcione tienen que usar el mismo objeto
+
+
