@@ -17,6 +17,9 @@ public class Main {
                 System.out.println("Introduzca una URL valida");
                 direccion = sc.nextLine();
             }
+            if (!direccion.startsWith("https://")){
+                direccion = "https://" + direccion;
+            }
             URL url = new URL(direccion);
             URLConnection cnx = url.openConnection();
             //Vemos la URL
