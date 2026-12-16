@@ -4,7 +4,7 @@
 
 import java.io.*;
 import java.net.*;
-
+/**
 public class PSP_UA3_Ejemplo_13_TCPObjetoServidor1 {
   public static void main(String[] arg) throws IOException,
 						ClassNotFoundException {
@@ -33,4 +33,4 @@ public class PSP_UA3_Ejemplo_13_TCPObjetoServidor1 {
    cliente.close();
    servidor.close();
   }
-}//..
+}//..*/

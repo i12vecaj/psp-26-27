@@ -7,7 +7,7 @@ import java.net.*;
 
 public class PSP_UA3_Ejemplo_1_TestInetAddress {
 	  public static void main(String[] args) {
-	   InetAddress dir = null;
+	   InetAddress dir;
 	   System.out.println("========================================================");
 	   System.out.println("SALIDA PARA LOCALHOST: ");
 	   try {
@@ -44,7 +44,7 @@ public class PSP_UA3_Ejemplo_1_TestInetAddress {
 		// USAMOS METODOS DE LA CLASE
 		System.out.println("\tMetodo getHostName(): " + dir.getHostName());
 		System.out.println("\tMetodo getHostAddress(): " + dir.getHostAddress());
-		System.out.println("\tMetodo toString(): " + dir.toString());
+		System.out.println("\tMetodo toString(): " + dir);
 		System.out.println("\tMetodo getCanonicalHostName(): " + dir.getCanonicalHostName());
 		}//pruebaMetodos
 }//fin

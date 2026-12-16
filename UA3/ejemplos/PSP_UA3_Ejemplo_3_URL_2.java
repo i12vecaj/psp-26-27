@@ -11,7 +11,7 @@ public class PSP_UA3_Ejemplo_3_URL_2
 		URL url=null;
 		try
 		{
-			url = new URL("http://www.elaltozano.es");
+			url = new URL("https://www.elaltozano.es");
 		}
 		catch (MalformedURLException e)
 		{
