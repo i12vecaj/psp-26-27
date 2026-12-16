@@ -67,7 +67,7 @@ Por favor, leed el documento [INSTRUCCIONES_ENTREGAS.md](..\INSTRUCCIONES_ENTREG
 Crea un programa en Java que admita desde la línea de comandos una URL y visualice información sobre esta. Modifica el programa para que admita continuamente nuevas IP o URL y muestre la información hasta que el usuario inserte "localhost".
 
 ```
-Fecha de Entrega: xx/xx/2026/27
+Fecha de Entrega: 16/12/2026
 ```
 
 ### **Tarea 2 - Programación de Sockets 2**
